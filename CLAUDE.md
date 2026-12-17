@@ -147,7 +147,7 @@ File: `src/components/feature/Footer.tsx`
 - Four-column grid: brand/description (spans 2), Navigation links, Services links
 - Social links: Facebook, Instagram, WhatsApp
 - Bottom bar: copyright + Privacy Policy + Terms of Service
-- Decorative large "UATRIPS" watermark text at the very bottom
+- Decorative large "UA TRAVELS" watermark text at the very bottom
 
 **To add a footer link**, add to `pages` array (Navigation column) or `services` array (Services column).
 

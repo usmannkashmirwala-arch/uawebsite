@@ -79,8 +79,8 @@ export default function Footer() {
       </div>
 
       <div className="overflow-hidden border-t border-white/5">
-        <p className="text-white/5 font-black text-[80px] md:text-[120px] lg:text-[160px] tracking-tighter leading-none text-center select-none pb-2">
-          UATRIPS
+        <p className="text-white/5 font-black text-[48px] md:text-[110px] lg:text-[150px] tracking-tighter leading-none whitespace-nowrap text-center select-none pb-2">
+          UA TRAVELS
         </p>
       </div>
     </footer>
