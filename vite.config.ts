@@ -42,6 +42,11 @@ function staticRoutePages(): Plugin {
         write(path === "/" ? "index.html" : `${path.slice(1)}.html`, headTags(meta, path));
       }
       write("404.html", headTags(notFoundMeta));
+      const urls = Object.keys(pageMeta).map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
+      writeFileSync(
+        resolve(outDir, "sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+      );
     },
   };
 }
