@@ -8,7 +8,7 @@ This file is the source of truth for Claude Code. **Read this entire file before
 
 UA Travels & Tours is a multi-page travel agency website for a family-run business based in Karachi, Pakistan (30+ years of experience). The site promotes international travel packages, visa assistance, hotel bookings, flight deals, group tours, and customised itineraries.
 
-**Live URL:** `https://usmannkashmirwala-arch.github.io/uawebsite/`
+**Live URL:** `https://www.uatravelsandtours.com`
 **GitHub Repo:** `https://github.com/usmannkashmirwala-arch/uawebsite`
 
 ---
@@ -218,8 +218,9 @@ import YourPageName from "@/pages/your-page-name/page";
 { path: "/your-page-name", element: <YourPageName /> },
 ```
 
-4. **Add to navbar** in `src/components/feature/Navbar.tsx` — add to `topRowLinks` or `bottomRowLinks`
-5. **Add to footer** in `src/components/feature/Footer.tsx` — add to `pages` or `services` array
+4. **Add the title and description** in `src/mocks/pageMeta.ts` — required, or the page is served with a 404 status
+5. **Add to navbar** in `src/components/feature/Navbar.tsx` — add to `topRowLinks` or `bottomRowLinks`
+6. **Add to footer** in `src/components/feature/Footer.tsx` — add to `pages` or `services` array
 
 ---
 
@@ -266,14 +267,14 @@ npm run type-check   # TypeScript type check
 **Auto-deploys to GitHub Pages on every push to `main`.**
 
 The GitHub Actions workflow (`.github/workflows/deploy.yml`):
-1. Runs `npm install && npm run build` with `BASE_PATH=/uawebsite/`
-2. Copies `out/index.html` → `out/404.html` (fixes deep-link routing on GitHub Pages)
+1. Runs `npm install && npm run build` with `BASE_PATH=/`
+2. The build writes one HTML file per route plus `404.html` (see `staticRoutePages` in `vite.config.ts`), so inner pages return a 200 status
 3. Deploys `out/` to the `gh-pages` branch
 
 **Important rules:**
 - Never push directly to `gh-pages` — it is fully managed by the workflow
-- The `BASE_PATH` env variable must remain `/uawebsite/` to match the GitHub Pages subpath
-- If the site moves to a custom domain (e.g. `uatrips.com`), update `BASE_PATH` to `/` in the workflow AND enable the custom domain in GitHub repo settings
+- The `BASE_PATH` env variable must remain `/` because the site uses a custom domain
+- The custom domain is set by `cname` in the workflow. If it changes, also update `SITE_URL` in `src/mocks/pageMeta.ts`
 
 ---
 

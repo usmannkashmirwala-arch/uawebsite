@@ -19,7 +19,7 @@ export interface PolicyGroup {
 }
 
 const WHATSAPP: PolicyLink = { label: "WhatsApp: +92 333 0937869", href: "https://wa.me/923330937869" };
-const EMAIL: PolicyLink = { label: "Email: hello@uatrips.com", href: "mailto:hello@uatrips.com" };
+const EMAIL: PolicyLink = { label: "Email: hello@uatravelsandtours.com", href: "mailto:hello@uatravelsandtours.com" };
 const INQUIRY_FORM: PolicyLink = { label: "Online inquiry form", href: "https://tally.so/r/9qZjB4" };
 
 export const policyGroups: PolicyGroup[] = [

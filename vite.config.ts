@@ -1,12 +1,51 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
 import AutoImport from "unplugin-auto-import/vite";
+import { SITE_URL, notFoundMeta, pageMeta, type PageMeta } from "./src/mocks/pageMeta";
 // import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
 const base = process.env.BASE_PATH || "/";
 const isPreview = process.env.IS_PREVIEW ? true : false;
 //const proxyPlugins = isPreview ? [readdyJsxRuntimeProxyPlugin()] : [];
+
+const HEAD_MARKER = "<!-- page-head -->";
+
+function headTags(meta: PageMeta, path?: string) {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return [
+    `<title>${esc(meta.title)}</title>`,
+    `<meta name="description" content="${esc(meta.description)}" />`,
+    path ? `<link rel="canonical" href="${SITE_URL}${path}" />` : `<meta name="robots" content="noindex" />`,
+  ].join("\n    ");
+}
+
+// GitHub Pages serves /about-us from about-us.html with a 200 status. Without a
+// file per route, every inner page falls back to 404.html and a 404 status.
+function staticRoutePages(): Plugin {
+  let outDir = "";
+  return {
+    name: "static-route-pages",
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    transformIndexHtml(html, ctx) {
+      return ctx.server ? html.replace(HEAD_MARKER, headTags(pageMeta["/"], "/")) : html;
+    },
+    closeBundle() {
+      const template = readFileSync(resolve(outDir, "index.html"), "utf8");
+      if (!template.includes(HEAD_MARKER)) throw new Error(`${HEAD_MARKER} missing from index.html`);
+      const write = (file: string, tags: string) =>
+        writeFileSync(resolve(outDir, file), template.replace(HEAD_MARKER, () => tags));
+      for (const [path, meta] of Object.entries(pageMeta)) {
+        write(path === "/" ? "index.html" : `${path.slice(1)}.html`, headTags(meta, path));
+      }
+      write("404.html", headTags(notFoundMeta));
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   define: {
@@ -19,6 +58,7 @@ export default defineConfig({
   plugins: [
     // ...proxyPlugins,
     react(),
+    staticRoutePages(),
     AutoImport({
       imports: [
         {
