@@ -72,8 +72,8 @@ export default function Footer() {
         <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/25 text-xs">&copy; 2026 UA Travels &amp; Tours. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <span className="text-white/25 text-xs cursor-pointer hover:text-white/50 transition-colors">Privacy Policy</span>
-            <span className="text-white/25 text-xs cursor-pointer hover:text-white/50 transition-colors">Terms of Service</span>
+            <Link to="/#privacy-policy" className="text-white/25 text-xs cursor-pointer hover:text-white/50 transition-colors">Privacy Policy</Link>
+            <Link to="/#terms-and-conditions" className="text-white/25 text-xs cursor-pointer hover:text-white/50 transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

@@ -8,6 +8,7 @@ import HowItWorks from "./components/HowItWorks";
 import FeaturedPackages from "./components/FeaturedPackages";
 import MapSection from "./components/MapSection";
 import CTASection from "./components/CTASection";
+import PoliciesSection from "./components/PoliciesSection";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,7 @@ export default function HomePage() {
         <FeaturedPackages />
         <MapSection />
         <CTASection />
+        <PoliciesSection />
       </main>
       <Footer />
     </div>
